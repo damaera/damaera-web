@@ -66,7 +66,7 @@ a:hover { background: var(--ink); color: #fff; text-decoration: none; }
 .projects li .soon { width: fit-content; padding: .2rem .5rem; background: var(--ink); color: #fff; }
 
 footer { min-height: 40rem; display: flex; flex-direction: column; justify-content: space-between; gap: 16rem; padding: 2rem var(--pad) 1.25rem; }
-.cols { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2.5rem 2rem; font-weight: 700; letter-spacing: -.015em; }
+.cols { display: grid; grid-template-columns: 2fr; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2.5rem 2rem; font-weight: 700; letter-spacing: -.015em; }
 .mark { font-size: clamp(2.5rem, 5vw, 5rem); line-height: .9; letter-spacing: -.065em; justify-self: start; text-decoration: none; }
 .cols nav { display: flex; flex-direction: column; align-items: flex-start; } .cols b { padding-bottom: .5rem; } .cols nav a, .cols nav span { font-weight: 400; padding: .3rem 0; text-decoration: none; } .cols nav a:hover { background: none; color: inherit; text-decoration: underline; }
 footer p { align-self: flex-start; font-size: .875rem; background: #fff; padding: .35rem .6rem; margin-left: -.6rem; }
@@ -104,7 +104,7 @@ article img { max-width: 100%; height: auto; }
   html:not(.js) .bar { flex-wrap: wrap; }
   .projects { display: block; } .projects li + li { margin-top: 7rem; }
   .projects li .plate, .projects li:nth-child(n) .plate { width: 88%; } .projects li:nth-child(even) { padding-left: 14%; }
-  .cols { grid-template-columns: 1fr 1fr; } .mark { grid-column: 1 / -1; }
+  .cols { grid-template-columns: 1fr 1fr; grid-auto-flow: row; } .mark { grid-column: 1 / -1; }
   .posts a { display: block; } .posts h2 { margin-top: .5rem; }
   .iron { height: 41%; left: 62%; top: 13%; } .strip { display: none; } /* no room to breathe on a phone */
   .hero h1 { bottom: 24%; } .small { margin: 0 0 6vw; gap: 7vw; } .big { font-size: 19.4vw; }

@@ -2,7 +2,7 @@
 
 Static site, published from this branch with GitHub Pages.
 
-- **Write a post:** add `src/posts/YYYY-MM-DD-some-title.md` with a `# Title`, a one-line summary and the text.
+- **Write a post:** add `src/posts/YYYY-MM-DD-some-title.md` with a `# Title`, a one-line summary and the text. With no posts, the blog, its links and the RSS feed are left out.
 - **Change projects, header or footer:** edit `build.mjs`. A project without a `url` shows "Coming soon".
 - **Build:** `npm install` once, then `npm run build`. Commit the result.
 - **Preview:** `npm start`, then open http://localhost:4173

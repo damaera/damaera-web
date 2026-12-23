@@ -13,6 +13,16 @@ const PROJECTS = [
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const day = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
+// A post is a Markdown file named YYYY-MM-DD-some-title.md: "# Title", one summary paragraph, then the text.
+const posts = readdirSync("src/posts").filter((f) => f.endsWith(".md")).sort().reverse().map((file) => {
+  const name = file.match(/^(\d{4}-\d\d-\d\d)-([a-z0-9-]+)\.md$/);
+  const text = readFileSync(`src/posts/${file}`, "utf8").match(/^# (.+)\n+([^\n]+)\n+([\s\S]+)$/);
+  if (!name || !text) throw new Error(`${file}: needs a YYYY-MM-DD-title.md name, a "# Title", a one-line summary and some text`);
+  return { date: name[1], path: `/blog/${name[2]}/`, title: text[1], summary: text[2], html: marked.parse(text[3]) };
+});
+// With no posts, the blog, its links and the RSS feed are left out.
+const hasBlog = posts.length > 0;
+
 const page = ({ title, description, path, type = "website", body, here = "" }) => `<!doctype html>
 <html lang="en">
 <head>
@@ -29,8 +39,8 @@ ${path ? `<link rel="canonical" href="${SITE}${path}">
 <meta property="og:image" content="${SITE}/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png" type="image/png">
-<link rel="alternate" type="application/rss+xml" title="Damaera" href="/feed.xml">
-<link rel="stylesheet" href="/style.css">
+${hasBlog ? `<link rel="alternate" type="application/rss+xml" title="Damaera" href="/feed.xml">
+` : ""}<link rel="stylesheet" href="/style.css">
 <script>document.documentElement.classList.add("js")</script>
 <script src="/motion.js" type="module"></script>
 </head>
@@ -40,8 +50,8 @@ ${path ? `<link rel="canonical" href="${SITE}${path}">
   <a class="name" href="/">Damaera</a>
   <nav id="menu" aria-label="Main">
     <a href="/#projects">Projects</a>
-    <a href="/blog/"${here === "blog" ? ' aria-current="page"' : ""}>Blog</a>
-    <a href="https://github.com/damaera">GitHub</a>
+${hasBlog ? `    <a href="/blog/"${here === "blog" ? ' aria-current="page"' : ""}>Blog</a>
+` : ""}    <a href="https://github.com/damaera">GitHub</a>
   </nav>
   <button id="motion" class="icon" type="button" aria-label="Pause motion" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/><path class="play" d="M6 3l15 9-15 9z"/></svg></button>
   <button id="burger" class="icon" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lines" d="M2 5h20v3H2zM2 11h20v3H2zM2 17h20v3H2z"/><path class="close" d="M4.9 2.8 12 9.9l7.1-7.1 2.1 2.1-7.1 7.1 7.1 7.1-2.1 2.1-7.1-7.1-7.1 7.1-2.1-2.1L9.9 12 2.8 4.9z"/></svg></button>
@@ -51,8 +61,8 @@ ${body}
   <div class="cols">
     <a class="mark" href="/">Damaera</a>
     <nav aria-label="Projects"><b>Projects</b>${PROJECTS.map((p) => p.url ? `<a href="${p.url}">${p.name}</a>` : `<span>${p.name}</span>`).join("")}</nav>
-    <nav aria-label="Writing"><b>Writing</b><a href="/blog/">Blog</a><a href="/feed.xml">RSS</a></nav>
-    <nav aria-label="Elsewhere"><b>Elsewhere</b><a href="https://github.com/damaera">GitHub</a></nav>
+${hasBlog ? `    <nav aria-label="Writing"><b>Writing</b><a href="/blog/">Blog</a><a href="/feed.xml">RSS</a></nav>
+` : ""}    <nav aria-label="Elsewhere"><b>Elsewhere</b><a href="https://github.com/damaera">GitHub</a></nav>
   </div>
   <p>© ${new Date().getFullYear()} Damaera. Artwork by <a href="https://sickagain.gumroad.com/">Sick Again</a>. Iron hand of Götz von Berlichingen, engraved by Carl Lang. Engraving and steel mill photograph are in the public domain.</p>
 </footer>
@@ -83,14 +93,6 @@ ${PROJECTS.map((p) => `    <li>${p.hand ? `
   </ul>
 </main>`;
 
-// A post is a Markdown file named YYYY-MM-DD-some-title.md: "# Title", one summary paragraph, then the text.
-const posts = readdirSync("src/posts").filter((f) => f.endsWith(".md")).sort().reverse().map((file) => {
-  const name = file.match(/^(\d{4}-\d\d-\d\d)-([a-z0-9-]+)\.md$/);
-  const text = readFileSync(`src/posts/${file}`, "utf8").match(/^# (.+)\n+([^\n]+)\n+([\s\S]+)$/);
-  if (!name || !text) throw new Error(`${file}: needs a YYYY-MM-DD-title.md name, a "# Title", a one-line summary and some text`);
-  return { date: name[1], path: `/blog/${name[2]}/`, title: text[1], summary: text[2], html: marked.parse(text[3]) };
-});
-
 const blog = `<main class="page">
   <h1>Blog</h1>
   <ul class="posts">
@@ -100,8 +102,9 @@ ${posts.map((p) => `    <li><a href="${p.path}"><time datetime="${p.date}">${day
 
 const save = (path, text) => { mkdirSync(`.${path}`, { recursive: true }); writeFileSync(`.${path}index.html`, text); };
 rmSync("blog", { recursive: true, force: true });
+rmSync("feed.xml", { force: true });
 save("/", page({ title: "Damaera, full metal engineer and developer", description: "The things I am building right now.", path: "/", body: home }));
-save("/blog/", page({ title: "Blog, Damaera", description: "Notes on the things I am building.", path: "/blog/", body: blog, here: "blog" }));
+if (hasBlog) save("/blog/", page({ title: "Blog, Damaera", description: "Notes on the things I am building.", path: "/blog/", body: blog, here: "blog" }));
 for (const p of posts) save(p.path, page({ title: `${p.title}, Damaera`, description: p.summary, path: p.path, type: "article", here: "blog", body: `<main class="page">
   <article>
     <time datetime="${p.date}">${day(p.date)}</time>
@@ -110,8 +113,8 @@ for (const p of posts) save(p.path, page({ title: `${p.title}, Damaera`, descrip
 ${p.html}  </article>
   <p class="back"><a href="/blog/">All posts</a></p>
 </main>` }));
-writeFileSync("404.html", page({ title: "Not found, Damaera", description: "This page does not exist.", body: `<main class="page"><h1>Not found</h1><p class="lead">This page does not exist. <a href="/">Go home</a> or <a href="/blog/">read the blog</a>.</p></main>` }));
-writeFileSync("feed.xml", `<?xml version="1.0" encoding="utf-8"?>
+writeFileSync("404.html", page({ title: "Not found, Damaera", description: "This page does not exist.", body: `<main class="page"><h1>Not found</h1><p class="lead">This page does not exist. <a href="/">Go home</a>${hasBlog ? ` or <a href="/blog/">read the blog</a>` : ""}.</p></main>` }));
+if (hasBlog) writeFileSync("feed.xml", `<?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0"><channel><title>Damaera</title><link>${SITE}/blog/</link><description>Notes on the things I am building.</description>
 ${posts.map((p) => `<item><title>${esc(p.title)}</title><link>${SITE}${p.path}</link><guid>${SITE}${p.path}</guid><pubDate>${new Date(`${p.date}T00:00:00Z`).toUTCString()}</pubDate><description>${esc(p.summary)}</description></item>`).join("\n")}
 </channel></rss>
