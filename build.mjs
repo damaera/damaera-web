@@ -106,8 +106,9 @@ ${posts.map((p) => `    <li><a href="${p.path}"><time datetime="${p.date}">${day
 
 const about = `<main class="page">
   <article>
-    <h1 class="person">Lutfi Damaera</h1>
-    <p class="lead">I have spent more than 10 years in software engineering. Online I go by Damaera.</p>
+    <h1>Damaera</h1>
+    <p class="fullname">Lutfi Mukti Damaera</p>
+    <p class="lead">I have spent more than 10 years in software engineering.</p>
     <h2>Building now</h2>
     <ul>
 ${PROJECTS.map((p) => `      <li>${p.url ? `<a href="${p.url}">${p.name}</a>` : `<b>${p.name}</b>, coming soon`}. ${esc(p.text)}</li>`).join("\n")}
@@ -117,13 +118,13 @@ ${PROJECTS.map((p) => `      <li>${p.url ? `<a href="${p.url}">${p.name}</a>` : 
   </article>
 </main>`;
 // Tells search engines who this site is about.
-const person = `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "ProfilePage", mainEntity: { "@type": "Person", name: "Lutfi Damaera", alternateName: "Damaera", jobTitle: "Software Engineer", url: `${SITE}/`, sameAs: ["https://github.com/damaera"] } })}</script>\n`;
+const person = `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "ProfilePage", mainEntity: { "@type": "Person", name: "Lutfi Mukti Damaera", alternateName: ["Damaera", "Lutfi Damaera"], jobTitle: "Software Engineer", url: `${SITE}/`, sameAs: ["https://github.com/damaera"] } })}</script>\n`;
 
 const save = (path, text) => { mkdirSync(`.${path}`, { recursive: true }); writeFileSync(`.${path}index.html`, text); };
 rmSync("blog", { recursive: true, force: true });
 rmSync("feed.xml", { force: true });
 save("/", page({ title: "Damaera, full metal engineer and developer", description: `Damaera is a software engineer building ${PROJECTS.map((p) => p.name).join(", ").replace(/, ([^,]+)$/, " and $1")}.`, path: "/", body: home }));
-save("/about/", page({ title: "About Lutfi Damaera, software engineer", description: "Lutfi Damaera, also known as Damaera, is a software engineer with more than 10 years of experience.", path: "/about/", body: about, here: "about", head: person }));
+save("/about/", page({ title: "Damaera (Lutfi Mukti Damaera), software engineer", description: "Lutfi Mukti Damaera, known as Damaera, is a software engineer with more than 10 years of experience.", path: "/about/", body: about, here: "about", head: person }));
 if (hasBlog) save("/blog/", page({ title: "Blog, Damaera", description: "Notes on the things I am building.", path: "/blog/", body: blog, here: "blog" }));
 for (const p of posts) save(p.path, page({ title: `${p.title}, Damaera`, description: p.summary, path: p.path, type: "article", here: "blog", body: `<main class="page">
   <article>
