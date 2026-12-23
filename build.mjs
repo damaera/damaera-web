@@ -3,11 +3,12 @@ import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "nod
 import { marked } from "marked";
 
 const SITE = "https://damaera.com";
+// A project without a url shows "Coming soon" and is not a link.
 const PROJECTS = [
   { name: "small.email", url: "https://small.email", art: "globe", ratio: "566/553", text: "Email on your own domain, for creators and small brands." },
-  { name: "hex", url: "https://hex.sh", art: "wormhole", ratio: "577/427", text: "A programming language with ReScript syntax. Compiles to native binaries, no garbage collector." },
-  { name: "mcpinstant", url: "https://mcpinstant.com", art: "dipole", ratio: "633/510", text: "Turns an OpenAPI spec into a guarded MCP server, so AI agents can use your API safely." },
-  { name: "jsontrail", url: "https://jsontrail.com", art: "contour", ratio: "923/395", text: "Post any JSON event, query it, turn it into a dashboard.", hand: true },
+  { name: "hex", art: "wormhole", ratio: "577/427", text: "A programming language with ReScript syntax. Compiles to native binaries, no garbage collector." },
+  { name: "mcpinstant", art: "dipole", ratio: "633/510", text: "Turns an OpenAPI spec into a guarded MCP server, so AI agents can use your API safely." },
+  { name: "jsontrail", art: "contour", ratio: "923/395", text: "Post any JSON event, query it, turn it into a dashboard.", hand: true },
 ];
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const day = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -49,7 +50,7 @@ ${body}
 <footer>
   <div class="cols">
     <a class="mark" href="/">Damaera</a>
-    <nav aria-label="Projects"><b>Projects</b>${PROJECTS.map((p) => `<a href="${p.url}">${p.name}</a>`).join("")}</nav>
+    <nav aria-label="Projects"><b>Projects</b>${PROJECTS.map((p) => p.url ? `<a href="${p.url}">${p.name}</a>` : `<span>${p.name}</span>`).join("")}</nav>
     <nav aria-label="Writing"><b>Writing</b><a href="/blog/">Blog</a><a href="/feed.xml">RSS</a></nav>
     <nav aria-label="Elsewhere"><b>Elsewhere</b><a href="https://github.com/damaera">GitHub</a></nav>
   </div>
@@ -74,9 +75,10 @@ const home = `<div class="hero">
   <ul class="projects">
 ${PROJECTS.map((p) => `    <li>${p.hand ? `
       <i class="art deco" style="--src:url(/img/hand.webp);aspect-ratio:508/321" aria-hidden="true"></i>` : ""}
-      <a href="${p.url}"><i class="art plate" style="--src:url(/img/${p.art}.webp);aspect-ratio:${p.ratio}" aria-hidden="true"></i>
-      <h3>${p.name}</h3></a>
-      <p>${esc(p.text)}</p>
+      ${p.url ? `<a href="${p.url}">` : ""}<i class="art plate" style="--src:url(/img/${p.art}.webp);aspect-ratio:${p.ratio}" aria-hidden="true"></i>
+      <h3>${p.name}</h3>${p.url ? "</a>" : ""}
+      <p>${esc(p.text)}</p>${p.url ? "" : `
+      <p class="soon">Coming soon</p>`}
     </li>`).join("\n")}
   </ul>
 </main>`;
