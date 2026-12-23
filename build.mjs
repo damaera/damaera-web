@@ -23,7 +23,7 @@ const posts = readdirSync("src/posts").filter((f) => f.endsWith(".md")).sort().r
 // With no posts, the blog, its links and the RSS feed are left out.
 const hasBlog = posts.length > 0;
 
-const page = ({ title, description, path, type = "website", body, here = "" }) => `<!doctype html>
+const page = ({ title, description, path, type = "website", body, here = "", head = "" }) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -41,7 +41,7 @@ ${path ? `<link rel="canonical" href="${SITE}${path}">
 <link rel="icon" href="/favicon.png" type="image/png">
 ${hasBlog ? `<link rel="alternate" type="application/rss+xml" title="Damaera" href="/feed.xml">
 ` : ""}<link rel="stylesheet" href="/style.css">
-<script>document.documentElement.classList.add("js")</script>
+${head}<script>document.documentElement.classList.add("js")</script>
 <script src="/motion.js" type="module"></script>
 </head>
 <body>
@@ -51,7 +51,8 @@ ${hasBlog ? `<link rel="alternate" type="application/rss+xml" title="Damaera" hr
   <nav id="menu" aria-label="Main">
     <a href="/#projects">Projects</a>
 ${hasBlog ? `    <a href="/blog/"${here === "blog" ? ' aria-current="page"' : ""}>Blog</a>
-` : ""}    <a href="https://github.com/damaera">GitHub</a>
+` : ""}    <a href="/about/"${here === "about" ? ' aria-current="page"' : ""}>About</a>
+    <a href="https://github.com/damaera">GitHub</a>
   </nav>
   <button id="motion" class="icon" type="button" aria-label="Pause motion" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/><path class="play" d="M6 3l15 9-15 9z"/></svg></button>
   <button id="burger" class="icon" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lines" d="M2 5h20v3H2zM2 11h20v3H2zM2 17h20v3H2z"/><path class="close" d="M4.9 2.8 12 9.9l7.1-7.1 2.1 2.1-7.1 7.1 7.1 7.1-2.1 2.1-7.1-7.1-7.1 7.1-2.1-2.1L9.9 12 2.8 4.9z"/></svg></button>
@@ -62,7 +63,7 @@ ${body}
     <a class="mark" href="/">Damaera</a>
     <nav aria-label="Projects"><b>Projects</b>${PROJECTS.map((p) => p.url ? `<a href="${p.url}">${p.name}</a>` : `<span>${p.name}</span>`).join("")}</nav>
 ${hasBlog ? `    <nav aria-label="Writing"><b>Writing</b><a href="/blog/">Blog</a><a href="/feed.xml">RSS</a></nav>
-` : ""}    <nav aria-label="Elsewhere"><b>Elsewhere</b><a href="https://github.com/damaera">GitHub</a></nav>
+` : ""}    <nav aria-label="More"><b>More</b><a href="/about/">About</a><a href="https://github.com/damaera">GitHub</a></nav>
   </div>
   <p>© ${new Date().getFullYear()} Damaera. Artwork by <a href="https://sickagain.gumroad.com/">Sick Again</a>. Iron hand of Götz von Berlichingen, engraved by Carl Lang. Engraving and steel mill photograph are in the public domain.</p>
 </footer>
@@ -71,7 +72,10 @@ ${hasBlog ? `    <nav aria-label="Writing"><b>Writing</b><a href="/blog/">Blog</
 `;
 
 const home = `<div class="hero">
-  <img class="iron" src="/img/iron-hand.webp" alt="Engraving of a jointed iron prosthetic hand" width="1081" height="1721">
+  <picture>
+    <source type="image/avif" srcset="/img/iron-hand-540.avif 540w, /img/iron-hand-800.avif 800w" sizes="(max-width: 760px) 26vh, 37vh">
+    <img class="iron" src="/img/iron-hand.webp" alt="Engraving of a jointed iron prosthetic hand" width="1081" height="1721" fetchpriority="high">
+  </picture>
   <div class="strip" aria-hidden="true"></div>
   <h1>
     <span class="sr">Full Metal Engineer, Full Metal Developer. Software and AI.</span>
@@ -100,10 +104,26 @@ ${posts.map((p) => `    <li><a href="${p.path}"><time datetime="${p.date}">${day
   </ul>
 </main>`;
 
+const about = `<main class="page">
+  <article>
+    <h1 class="person">Lutfi Damaera</h1>
+    <p class="lead">I have spent more than 10 years in software engineering. Online I go by Damaera.</p>
+    <h2>Building now</h2>
+    <ul>
+${PROJECTS.map((p) => `      <li>${p.url ? `<a href="${p.url}">${p.name}</a>` : `<b>${p.name}</b>, coming soon`}. ${esc(p.text)}</li>`).join("\n")}
+    </ul>
+    <h2>Find me</h2>
+    <p>My code is on <a href="https://github.com/damaera">GitHub</a>.</p>
+  </article>
+</main>`;
+// Tells search engines who this site is about.
+const person = `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "ProfilePage", mainEntity: { "@type": "Person", name: "Lutfi Damaera", alternateName: "Damaera", jobTitle: "Software Engineer", url: `${SITE}/`, sameAs: ["https://github.com/damaera"] } })}</script>\n`;
+
 const save = (path, text) => { mkdirSync(`.${path}`, { recursive: true }); writeFileSync(`.${path}index.html`, text); };
 rmSync("blog", { recursive: true, force: true });
 rmSync("feed.xml", { force: true });
-save("/", page({ title: "Damaera, full metal engineer and developer", description: "The things I am building right now.", path: "/", body: home }));
+save("/", page({ title: "Damaera, full metal engineer and developer", description: `Damaera is a software engineer building ${PROJECTS.map((p) => p.name).join(", ").replace(/, ([^,]+)$/, " and $1")}.`, path: "/", body: home }));
+save("/about/", page({ title: "About Lutfi Damaera, software engineer", description: "Lutfi Damaera, also known as Damaera, is a software engineer with more than 10 years of experience.", path: "/about/", body: about, here: "about", head: person }));
 if (hasBlog) save("/blog/", page({ title: "Blog, Damaera", description: "Notes on the things I am building.", path: "/blog/", body: blog, here: "blog" }));
 for (const p of posts) save(p.path, page({ title: `${p.title}, Damaera`, description: p.summary, path: p.path, type: "article", here: "blog", body: `<main class="page">
   <article>
@@ -119,4 +139,11 @@ if (hasBlog) writeFileSync("feed.xml", `<?xml version="1.0" encoding="utf-8"?>
 ${posts.map((p) => `<item><title>${esc(p.title)}</title><link>${SITE}${p.path}</link><guid>${SITE}${p.path}</guid><pubDate>${new Date(`${p.date}T00:00:00Z`).toUTCString()}</pubDate><description>${esc(p.summary)}</description></item>`).join("\n")}
 </channel></rss>
 `);
-console.log(`Built the home page and ${posts.length} post(s).`);
+const paths = ["/", "/about/", ...(hasBlog ? ["/blog/", ...posts.map((p) => p.path)] : [])];
+writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="utf-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${paths.map((p) => `<url><loc>${SITE}${p}</loc></url>`).join("\n")}
+</urlset>
+`);
+writeFileSync("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+console.log(`Built the home page, the about page and ${posts.length} post(s).`);

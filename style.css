@@ -26,7 +26,7 @@ a:hover { background: var(--ink); color: #fff; text-decoration: none; }
 .play, .close, .paused .pause, .open .lines { display: none; } .paused .play, .open .close { display: inline; }
 
 .iron { position: absolute; z-index: 1; height: 59%; width: auto; left: 71%; top: 9%; translate: -50% 0; }
-.strip { position: absolute; left: calc(var(--pad) + 8vw); top: 21%; width: clamp(150px, 23vw, 400px); aspect-ratio: 3; background: #000 url(/img/slag-dots.png) 0 0 / 100% 100%; }
+.strip { position: absolute; left: calc(var(--pad) + 8vw); top: 21%; width: clamp(150px, 23vw, 400px); aspect-ratio: 3; background: #000 url(/img/slag-dots.webp) 0 0 / 100% 100%; }
 .hero h1 { position: absolute; z-index: 2; left: var(--pad); right: var(--pad); bottom: 21%; font: 700 1rem/1 Arimo, "Helvetica Neue", Arial, sans-serif; text-transform: uppercase; }
 .small { display: flex; gap: 4.5vw; margin: 0 0 2.2vw 3vw; font-size: clamp(1.125rem, 2vw, 2.1rem); letter-spacing: -.045em; }
 .small > :nth-child(2) { translate: 0 .9em; } .small > :nth-child(3) { translate: 0 -.5em; }
@@ -78,7 +78,7 @@ footer p { align-self: flex-start; font-size: .875rem; background: #fff; padding
 .posts a { display: grid; grid-template-columns: 14rem 1fr; column-gap: 2rem; text-decoration: none; } .posts a:hover { background: none; color: inherit; } .posts a:hover h2 { background: var(--ink); color: #fff; }
 .posts h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1; letter-spacing: -.055em; justify-self: start; } .posts p { grid-column: 2; margin-top: .75rem; max-width: 36rem; font-size: 1.125rem; }
 time { font-weight: 700; letter-spacing: -.015em; } .posts time { padding-top: .5rem; }
-article time { display: block; margin-bottom: 1.5rem; } article h1 { font-size: clamp(3rem, 8vw, 7.5rem); }
+article time { display: block; margin-bottom: 1.5rem; } article h1 { font-size: clamp(3rem, 8vw, 7.5rem); } article .person { letter-spacing: -.035em; } /* keeps "tfi" apart */
 .lead { font-size: clamp(1.375rem, 2.2vw, 1.875rem); font-weight: 700; line-height: 1.25; letter-spacing: -.03em; max-width: 34rem; margin: 2rem 0 3rem; text-wrap: pretty; }
 article > :is(p, ul, ol, pre, blockquote):not(.lead) { max-width: 40rem; margin-top: 1.25rem; font-size: 1.125rem; line-height: 1.6; } article > :is(ul, ol) { padding-left: 1.25rem; }
 article h2 { max-width: 40rem; margin-top: 3.5rem; font-size: 2rem; line-height: 1.05; letter-spacing: -.045em; }
