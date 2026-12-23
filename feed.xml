@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0"><channel><title>Damaera</title><link>https://damaera.com/blog/</link><description>Notes on the things I am building.</description>
+<item><title>How this site is built</title><link>https://damaera.com/blog/how-this-site-is-built/</link><guid>https://damaera.com/blog/how-this-site-is-built/</guid><pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate><description>No framework, one stylesheet, one script, and a lot of white.</description></item>
+</channel></rss>

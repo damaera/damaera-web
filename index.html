@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Damaera, full metal engineer and developer</title>
+<meta name="description" content="The things I am building right now.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://damaera.com/">
+<meta property="og:url" content="https://damaera.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Damaera, full metal engineer and developer">
+<meta property="og:description" content="The things I am building right now.">
+<meta property="og:image" content="https://damaera.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="alternate" type="application/rss+xml" title="Damaera" href="/feed.xml">
+<link rel="stylesheet" href="/style.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="/motion.js" type="module"></script>
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<header class="bar">
+  <a class="name" href="/">Damaera</a>
+  <nav id="menu" aria-label="Main">
+    <a href="/#projects">Projects</a>
+    <a href="/blog/">Blog</a>
+    <a href="https://github.com/damaera">GitHub</a>
+  </nav>
+  <button id="motion" class="icon" type="button" aria-label="Pause motion" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/><path class="play" d="M6 3l15 9-15 9z"/></svg></button>
+  <button id="burger" class="icon" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lines" d="M2 5h20v3H2zM2 11h20v3H2zM2 17h20v3H2z"/><path class="close" d="M4.9 2.8 12 9.9l7.1-7.1 2.1 2.1-7.1 7.1 7.1 7.1-2.1 2.1-7.1-7.1-7.1 7.1-2.1-2.1L9.9 12 2.8 4.9z"/></svg></button>
+</header>
+<div class="hero">
+  <img class="iron" src="/img/iron-hand.webp" alt="Engraving of a jointed iron prosthetic hand" width="1081" height="1721">
+  <div class="strip" aria-hidden="true"></div>
+  <h1>
+    <span class="sr">Full Metal Engineer, Full Metal Developer. Software and AI.</span>
+    <span class="small" aria-hidden="true"><span>Full</span> <span>Metal</span> <span class="swap"><b class="e">Software</b><b class="d">AI</b></span></span>
+    <span class="big" aria-hidden="true"><b class="e">Engineer</b><b class="d">Developer</b></span>
+  </h1>
+</div>
+
+<main id="projects">
+  <h2 class="sr">Building now</h2>
+  <ul class="projects">
+    <li>
+      <a href="https://small.email"><i class="art plate" style="--src:url(/img/globe.webp);aspect-ratio:566/553" aria-hidden="true"></i>
+      <h3>small.email</h3></a>
+      <p>Email on your own domain, for creators and small brands.</p>
+    </li>
+    <li>
+      <a href="https://hex.sh"><i class="art plate" style="--src:url(/img/wormhole.webp);aspect-ratio:577/427" aria-hidden="true"></i>
+      <h3>hex</h3></a>
+      <p>A programming language with ReScript syntax. Compiles to native binaries, no garbage collector.</p>
+    </li>
+    <li>
+      <a href="https://mcpinstant.com"><i class="art plate" style="--src:url(/img/dipole.webp);aspect-ratio:633/510" aria-hidden="true"></i>
+      <h3>mcpinstant</h3></a>
+      <p>Turns an OpenAPI spec into a guarded MCP server, so AI agents can use your API safely.</p>
+    </li>
+    <li>
+      <i class="art deco" style="--src:url(/img/hand.webp);aspect-ratio:508/321" aria-hidden="true"></i>
+      <a href="https://jsontrail.com"><i class="art plate" style="--src:url(/img/contour.webp);aspect-ratio:923/395" aria-hidden="true"></i>
+      <h3>jsontrail</h3></a>
+      <p>Post any JSON event, query it, turn it into a dashboard.</p>
+    </li>
+  </ul>
+</main>
+<footer>
+  <div class="cols">
+    <a class="mark" href="/">Damaera</a>
+    <nav aria-label="Projects"><b>Projects</b><a href="https://small.email">small.email</a><a href="https://hex.sh">hex</a><a href="https://mcpinstant.com">mcpinstant</a><a href="https://jsontrail.com">jsontrail</a></nav>
+    <nav aria-label="Writing"><b>Writing</b><a href="/blog/">Blog</a><a href="/feed.xml">RSS</a></nav>
+    <nav aria-label="Elsewhere"><b>Elsewhere</b><a href="https://github.com/damaera">GitHub</a></nav>
+  </div>
+  <p>© 2026 Damaera. Artwork by <a href="https://sickagain.gumroad.com/">Sick Again</a>. Iron hand of Götz von Berlichingen, engraved by Carl Lang. Engraving and steel mill photograph are in the public domain.</p>
+</footer>
+</body>
+</html>

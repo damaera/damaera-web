@@ -1,0 +1,112 @@
+@font-face { font-family: Arimo; src: url(/fonts/arimo.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+
+:root { --ink: #000; --line: #cfcfcf; --pad: clamp(1.25rem, 5vw, 5rem); }
+* { box-sizing: border-box; margin: 0; }
+html { background: #fff; -webkit-text-size-adjust: 100%; }
+body { color: var(--ink); font: 400 1rem/1.4 Arimo, "Helvetica Neue", Arial, sans-serif; overflow-x: clip; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .25em; }
+a:hover { background: var(--ink); color: #fff; text-decoration: none; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 6px; }
+::selection { background: var(--ink); color: #fff; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Every piece of artwork is a mask, so it takes the current text colour. */
+.art { display: block; background: currentColor; -webkit-mask: var(--src) center / 100% 100% no-repeat; mask: var(--src) center / 100% 100% no-repeat; }
+
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; }
+
+.hero { position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; }
+.bar { position: absolute; z-index: 10; inset: 0 0 auto; display: flex; gap: 1.75rem; align-items: center; padding: 1rem var(--pad); font-weight: 700; letter-spacing: -.02em; }
+.bar a { text-decoration: none; padding: .5rem 0; } .bar nav a:hover, .bar [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; background: #fff; color: inherit; }
+.bar .name { margin-right: auto; } .bar .name:hover { background: none; color: inherit; }
+.bar nav { display: flex; gap: 1rem; } .bar nav a { background: #fff; padding: .15rem .4rem; }
+.icon { width: 2.75rem; height: 2.75rem; padding: .8rem; margin-right: -.8rem; color: inherit; background: none; border: 0; cursor: pointer; }
+@media (hover: hover) { .icon:hover { background: var(--ink); color: #fff; } }
+.icon[hidden], #burger { display: none; }
+.icon svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+.play, .close, .paused .pause, .open .lines { display: none; } .paused .play, .open .close { display: inline; }
+
+.iron { position: absolute; z-index: 1; height: 59%; width: auto; left: 71%; top: 9%; translate: -50% 0; }
+.strip { position: absolute; left: calc(var(--pad) + 8vw); top: 21%; width: clamp(150px, 23vw, 400px); aspect-ratio: 3; background: #000 url(/img/slag-dots.png) 0 0 / 100% 100%; }
+.hero h1 { position: absolute; z-index: 2; left: var(--pad); right: var(--pad); bottom: 21%; font: 700 1rem/1 Arimo, "Helvetica Neue", Arial, sans-serif; text-transform: uppercase; }
+.small { display: flex; gap: 4.5vw; margin: 0 0 2.2vw 3vw; font-size: clamp(1.125rem, 2vw, 2.1rem); letter-spacing: -.045em; }
+.small > :nth-child(2) { translate: 0 .9em; } .small > :nth-child(3) { translate: 0 -.5em; }
+.swap { display: grid; } .swap b { grid-area: 1 / 1; }
+.big { display: grid; align-items: end; font-size: min(18.6vw, 40vh); line-height: .74; letter-spacing: -.075em; margin-left: -.065em; padding-top: .06em; white-space: nowrap; -webkit-text-stroke: .085em #fff; paint-order: stroke fill; }
+.big b { grid-area: 1 / 1; } .big .d { font-size: .865em; } /* nine letters, same width as eight */
+
+/* Everything arrives as a hard cut, one piece after another. */
+@keyframes cut { from { visibility: hidden; } to { visibility: visible; } }
+@keyframes slices { 0% { clip-path: inset(0 0 100% 0); } 20% { clip-path: inset(62% 0 14% 0); } 40% { clip-path: inset(8% 0 70% 0); } 60% { clip-path: inset(30% 0 22% 0); } 80% { clip-path: inset(0 0 40% 0); } 100% { clip-path: inset(0); } }
+@keyframes frames {
+  0%, 100% { background-size: 100% 100%; background-position: 0 0; visibility: visible; } 9% { background-size: 260% 260%; background-position: 78% 20%; } 16% { background-size: 420% 420%; background-position: 40% 90%; }
+  22% { background-size: 180% 180%; background-position: 100% 100%; } 38% { background-size: 600% 600%; background-position: 52% 40%; } 44% { visibility: hidden; } 60% { visibility: visible; background-size: 320% 320%; background-position: 8% 85%; } 74% { background-size: 130% 130%; background-position: 60% 0; } }
+@keyframes first { 0% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes second { 0% { opacity: 0; } 50%, 100% { opacity: 1; } }
+.small > :nth-child(1) { animation: cut .35s steps(1, end) both; } .small > :nth-child(2) { animation: cut .7s steps(1, end) both; } .small > :nth-child(3) { animation: cut 1.05s steps(1, end) both; }
+.big { animation: cut 1.5s steps(1, end) both; }
+.iron { animation: slices .6s 1.9s steps(1, end) both; }
+.strip { animation: frames 6.5s steps(1, end) infinite; }
+.swap .e { animation: first 6s steps(1, end) infinite; } .swap .d { animation: second 6s steps(1, end) infinite; }
+/* The big word turns at half the pace, so all four titles come round. */
+.big .e { animation: first 12s steps(1, end) infinite; } .big .d { animation: second 12s steps(1, end) infinite; }
+
+.projects { list-style: none; max-width: 1500px; margin: auto; padding: clamp(4rem, 10vw, 10rem) var(--pad); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 2rem; row-gap: clamp(6rem, 12vw, 12rem); align-items: end; }
+.projects li:nth-child(1) { grid-column: 1 / span 5; } .projects li:nth-child(2) { grid-column: 8 / span 5; }
+.projects li:nth-child(3) { grid-column: 3 / span 4; } .projects li:nth-child(4) { grid-column: 8 / span 4; }
+.projects li:nth-child(5) { grid-column: 1 / span 5; } .projects li:nth-child(6) { grid-column: 7 / span 5; }
+.projects li { position: relative; }
+.projects li a { display: block; text-decoration: none; }
+.plate { width: 72%; margin-bottom: 1.5rem; }
+.projects li:nth-child(1) .plate { width: 58%; } .projects li:nth-child(n+4) .plate { width: 100%; }
+.projects h3 { font: 700 clamp(3.25rem, 6vw, 6rem)/.95 Arimo, "Helvetica Neue", Arial, sans-serif; letter-spacing: -.065em; padding-bottom: .06em; }
+.projects li a h3 { width: fit-content; border-bottom: .07em solid; }
+.projects li a:hover { background: none; color: inherit; }
+.projects li a:hover h3 { background: var(--ink); color: #fff; border-color: var(--ink); }
+.projects li p { margin-top: .9rem; max-width: 21rem; font-weight: 700; letter-spacing: -.015em; line-height: 1.3; text-wrap: pretty; }
+
+footer { min-height: 40rem; display: flex; flex-direction: column; justify-content: space-between; gap: 16rem; padding: 2rem var(--pad) 1.25rem; }
+.cols { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2.5rem 2rem; font-weight: 700; letter-spacing: -.015em; }
+.mark { font-size: clamp(2.5rem, 5vw, 5rem); line-height: .9; letter-spacing: -.065em; justify-self: start; text-decoration: none; }
+.cols nav { display: flex; flex-direction: column; align-items: flex-start; } .cols b { padding-bottom: .5rem; } .cols nav a { font-weight: 400; padding: .3rem 0; text-decoration: none; } .cols nav a:hover { background: none; color: inherit; text-decoration: underline; }
+footer p { align-self: flex-start; font-size: .875rem; background: #fff; padding: .35rem .6rem; margin-left: -.6rem; }
+
+/* Blog and other reading pages. */
+.page { max-width: 1500px; margin: auto; padding: clamp(7rem, 13vw, 12rem) var(--pad) clamp(5rem, 9vw, 9rem); }
+.page h1 { font-size: clamp(3.5rem, 11vw, 11rem); line-height: .86; letter-spacing: -.07em; margin-left: -.05em; text-wrap: balance; }
+.posts { list-style: none; padding: 0; margin-top: clamp(3rem, 7vw, 7rem); display: grid; gap: 3.5rem; }
+.posts a { display: grid; grid-template-columns: 14rem 1fr; column-gap: 2rem; text-decoration: none; } .posts a:hover { background: none; color: inherit; } .posts a:hover h2 { background: var(--ink); color: #fff; }
+.posts h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1; letter-spacing: -.055em; justify-self: start; } .posts p { grid-column: 2; margin-top: .75rem; max-width: 36rem; font-size: 1.125rem; }
+time { font-weight: 700; letter-spacing: -.015em; } .posts time { padding-top: .5rem; }
+article time { display: block; margin-bottom: 1.5rem; } article h1 { font-size: clamp(3rem, 8vw, 7.5rem); }
+.lead { font-size: clamp(1.375rem, 2.2vw, 1.875rem); font-weight: 700; line-height: 1.25; letter-spacing: -.03em; max-width: 34rem; margin: 2rem 0 3rem; text-wrap: pretty; }
+article > :is(p, ul, ol, pre, blockquote):not(.lead) { max-width: 40rem; margin-top: 1.25rem; font-size: 1.125rem; line-height: 1.6; } article > :is(ul, ol) { padding-left: 1.25rem; }
+article h2 { max-width: 40rem; margin-top: 3.5rem; font-size: 2rem; line-height: 1.05; letter-spacing: -.045em; }
+code { font: .9em ui-monospace, Menlo, Consolas, monospace; } article > pre:not(.lead) { overflow-x: auto; padding: 1.25rem; background: #000; color: #fff; font-size: 1rem; line-height: 1.5; }
+article img { max-width: 100%; height: auto; }
+.back { margin-top: 4rem; font-weight: 700; }
+
+/* Loose artwork between the projects. It stays still. */
+.deco { position: absolute; }
+.deco { width: 9.5rem; left: 14%; top: -8.5rem; }
+
+/* Projects assemble when they scroll into view. */
+.moving .projects li:not(.in) > :not(.deco) { visibility: hidden; }
+.moving .projects li.in .plate { animation: slices .55s .25s steps(1, end) both; }
+.moving .projects li.in h3 { animation: cut .75s steps(1, end) both; }
+.moving .projects li.in p span { animation: cut calc(.9s + var(--i) * 45ms) steps(1, end) both; }
+.paused :is(.strip, .swap b, .big b) { animation-play-state: paused; }
+
+@media (max-width: 760px) {
+  .bar { gap: .25rem; } .bar .icon { margin-right: 0; } .js #burger { display: block; margin-right: -.75rem; }
+  .js .bar nav { display: none; } .js.open .bar nav { display: flex; flex-direction: column; justify-content: center; gap: .25rem; position: fixed; z-index: -1; inset: 0; padding: 5rem var(--pad) 3rem; background: #fff; overflow: auto; }
+  .js.open .bar nav a { font-size: clamp(3rem, 17vw, 5rem); line-height: 1; letter-spacing: -.065em; } .open { overflow: hidden; }
+  html:not(.js) .bar { flex-wrap: wrap; }
+  .projects { display: block; } .projects li + li { margin-top: 7rem; }
+  .projects li .plate, .projects li:nth-child(n) .plate { width: 88%; } .projects li:nth-child(even) { padding-left: 14%; }
+  .cols { grid-template-columns: 1fr 1fr; } .mark { grid-column: 1 / -1; }
+  .posts a { display: block; } .posts h2 { margin-top: .5rem; }
+  .iron { height: 41%; left: 62%; top: 13%; } .strip { display: none; } /* no room to breathe on a phone */
+  .hero h1 { bottom: 24%; } .small { margin: 0 0 6vw; gap: 7vw; } .big { font-size: 19.4vw; }
+  .deco { left: 60%; top: -34%; width: 7rem; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; } .swap { display: flex; gap: .4em; } .big { display: flex; gap: .3em; font-size: min(8.6vw, 40vh); } .big .d { font-size: 1em; } }
