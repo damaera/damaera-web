@@ -8,3 +8,5 @@ Static site, published from this branch with GitHub Pages.
 - **Preview:** `npm start`, then open http://localhost:4173
 
 Artwork in `img/` is by [Sick Again](https://sickagain.gumroad.com/) and is not free to reuse from here; get it from the artist. The iron hand engraving and the steel mill photograph are in the public domain.
+
+`google3c78885374c1a97d.html` proves to Google Search Console that this site is ours. Do not delete it.
