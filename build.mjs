@@ -5,8 +5,8 @@ import { marked } from "marked";
 const SITE = "https://damaera.com";
 // A project without a url shows "Coming soon" and is not a link.
 const PROJECTS = [
+  { name: "hex", url: "https://hex.sh", art: "wormhole", ratio: "577/427", text: "A programming language with ReScript syntax. Compiles to native binaries, no garbage collector." },
   { name: "small.email", url: "https://small.email", art: "globe", ratio: "566/553", text: "Email on your own domain, for creators and small brands." },
-  { name: "hex", art: "wormhole", ratio: "577/427", text: "A programming language with ReScript syntax. Compiles to native binaries, no garbage collector." },
   { name: "mcpinstant", art: "dipole", ratio: "633/510", text: "Turns an OpenAPI spec into a guarded MCP server, so AI agents can use your API safely." },
   { name: "jsontrail", art: "contour", ratio: "923/395", text: "Post any JSON event, query it, turn it into a dashboard.", hand: true },
 ];

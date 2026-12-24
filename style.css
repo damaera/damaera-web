@@ -57,7 +57,7 @@ a:hover { background: var(--ink); color: #fff; text-decoration: none; }
 .projects li { position: relative; }
 .projects li a { display: block; text-decoration: none; }
 .plate { width: 72%; margin-bottom: 1.5rem; }
-.projects li:nth-child(1) .plate { width: 58%; } .projects li:nth-child(n+4) .plate { width: 100%; }
+.projects li:nth-child(2) .plate { width: 58%; } .projects li:nth-child(n+4) .plate { width: 100%; }
 .projects h3 { font: 700 clamp(3.25rem, 6vw, 6rem)/.95 Arimo, "Helvetica Neue", Arial, sans-serif; letter-spacing: -.065em; padding-bottom: .06em; }
 .projects li a h3 { width: fit-content; border-bottom: .07em solid; }
 .projects li a:hover { background: none; color: inherit; }
